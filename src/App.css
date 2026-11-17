@@ -1,0 +1,133 @@
+*{
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #5A5766;
+}
+
+#enemyStats{
+margin-left: 1100px;
+color: aliceblue ;
+}
+
+#hp{
+  display: flex;
+  margin-top: 100px;
+  color: aliceblue ;
+}
+
+#potionText{
+  color: aliceblue ;
+}
+
+#battleLog{
+    color: aliceblue ;
+}
+
+button{
+  all: unset;
+  
+}
+
+button:hover{
+  transform: scale(1.04);
+}
+
+#battleButtons{
+  display: flex;
+}
+
+#attackBtn{
+  height: 60px;
+  width: 130px;
+  background-color: #61E786;
+  text-align: center;
+  font-size: 40px;
+  border-radius: 10px;
+  margin-left: 650px;
+  flex-shrink: 0;
+}
+
+#potionBtn{
+  height: 60px;
+  width: 220px;
+  background-color: #61E786;
+  text-align: center;
+  font-size: 40px;
+  border-radius: 10px;
+  margin-left: 30px;
+  flex-shrink: 0;
+}
+
+#winscreenButton{
+  height: 50px;
+  width: 100px;
+  background-color: #61E786;
+  text-align: center;
+  font-size: 40px;
+  border-radius: 10px;
+  margin-left: 720px;
+  margin-top: 20px;
+}
+
+#DuVant{
+  margin-left: 700px;
+  margin-top: 40px;
+  color: aliceblue ;
+}
+
+#rewardLog{
+  margin-left: 560px;
+  margin-top: 10px;
+  color: aliceblue ;
+}
+
+#restartButton{
+  height: 50px;
+  width: 150px;
+  background-color: #61E786;
+  text-align: center;
+  font-size: 40px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+#gameOverContent{
+  margin-left: 720px;
+  margin-top: 40px;
+}
+#gameOverText{
+    color: aliceblue ;
+}
+
+#startButton{
+  height: 60px;
+  width: 200px;
+  background-color: #61E786;
+  text-align: center;
+  font-size: 40px;
+  border-radius: 10px;
+  margin-left: 650px;
+  margin-top: 50px;
+  flex-shrink: 0;
+}
+
+#playerName{
+  margin-left: 600px;
+  margin-top: 25px;
+}
+
+#writeUserName{
+margin-left: 550px;
+margin-top: 20px;
+color: aliceblue ;
+
+}
+
+input[type="text"] {
+height: 50px;
+width: 300px;
+font-size: large;
+}
