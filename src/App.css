@@ -8,7 +8,7 @@ body {
 }
 
 #enemyStats{
-margin-left: 1100px;
+margin-left: 900px;
 color: aliceblue ;
 }
 
@@ -16,14 +16,25 @@ color: aliceblue ;
   display: flex;
   margin-top: 100px;
   color: aliceblue ;
+  margin-left: 50px;
+}
+
+#mana{
+  display: flex;
+  color: aliceblue ;
+  margin-left: 50px;
 }
 
 #potionText{
   color: aliceblue ;
+  margin-left: 50px;
 }
+
 
 #battleLog{
     color: aliceblue ;
+    margin-left: 50px;
+    margin-top: 20px;
 }
 
 button{
@@ -37,6 +48,7 @@ button:hover{
 
 #battleButtons{
   display: flex;
+  margin-top: 20px;
 }
 
 #attackBtn{
@@ -46,13 +58,35 @@ button:hover{
   text-align: center;
   font-size: 40px;
   border-radius: 10px;
-  margin-left: 650px;
+  margin-left: 30px;
+  flex-shrink: 0;
+}
+
+#specialAttackBtn{
+  height: 60px;
+  width: 250px;
+  background-color: #61E786;
+  text-align: center;
+  font-size: 40px;
+  border-radius: 10px;
+  margin-left: 230px;
   flex-shrink: 0;
 }
 
 #potionBtn{
   height: 60px;
-  width: 220px;
+  width: 310px;
+  background-color: #61E786;
+  text-align: center;
+  font-size: 40px;
+  border-radius: 10px;
+  margin-left: 30px;
+  flex-shrink: 0;
+}
+
+#manaPotionButton{
+  height: 60px;
+  width: 310px;
   background-color: #61E786;
   text-align: center;
   font-size: 40px;
@@ -74,12 +108,18 @@ button:hover{
 
 #DuVant{
   margin-left: 700px;
-  margin-top: 40px;
+  margin-top: 200px;
   color: aliceblue ;
 }
 
 #rewardLog{
-  margin-left: 560px;
+  margin-left: 520px;
+  margin-top: 10px;
+  color: aliceblue ;
+}
+
+#manaRewardLog{
+  margin-left: 520px;
   margin-top: 10px;
   color: aliceblue ;
 }
@@ -109,7 +149,7 @@ button:hover{
   text-align: center;
   font-size: 40px;
   border-radius: 10px;
-  margin-left: 650px;
+  margin-left: 670px;
   margin-top: 50px;
   flex-shrink: 0;
 }
@@ -120,7 +160,7 @@ button:hover{
 }
 
 #writeUserName{
-margin-left: 550px;
+margin-left: 575px;
 margin-top: 20px;
 color: aliceblue ;
 
@@ -129,5 +169,18 @@ color: aliceblue ;
 input[type="text"] {
 height: 50px;
 width: 300px;
+margin-left: 15px;
 font-size: large;
+margin-top: 10px;
+}
+
+#usernameNotFound{
+margin-left: 552px;
+color: aliceblue ;
+}
+
+#gameExplanation{
+margin-top: 50px;
+margin-left: 400px;
+color: aliceblue ;
 }

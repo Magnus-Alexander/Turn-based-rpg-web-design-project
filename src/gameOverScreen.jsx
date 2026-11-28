@@ -1,8 +1,11 @@
 import { useNavigate } from "react-router-dom";
-function gameOver({setPotionAmount, setPlayerHp}) {
+function gameOver({setPotionAmount, setPlayerHp, setManaPotionAmount, setPlayerMana}) {
     function restartGame() {
     setPotionAmount(1)
+    setManaPotionAmount(1)
     setPlayerHp(40)
+    setPlayerMana(20)
+
     }
     const navigate = useNavigate();
     function restart(){
