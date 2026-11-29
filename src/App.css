@@ -179,8 +179,46 @@ margin-left: 552px;
 color: aliceblue ;
 }
 
+#savedGames{
+  width: 90%;
+  max-width: 900px;
+  margin: 40px auto;
+  color: aliceblue;
+}
+
+#savedGames h2{
+  margin-bottom: 12px;
+}
+
+.saveActions{
+  display: flex;
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.saveButton{
+  padding: 8px 12px;
+  border-radius: 6px;
+  background-color: #61E786;
+  cursor: pointer;
+}
+
+#saveGameControls{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 50px;
+  color: aliceblue;
+}
+
 #gameExplanation{
 margin-top: 50px;
 margin-left: 400px;
 color: aliceblue ;
+}
+
+@media (max-width: 700px){
+  .saveActions{
+    flex-wrap: wrap;
+  }
 }

@@ -4,6 +4,15 @@ import { Routes, Route, useNavigate } from "react-router-dom";
 import Winscreen from "./winscreen";
 import GameOverScreen from "./gameOverScreen";
 
+async function apiRequest(path, options) {
+  const response = await fetch(path, options);
+  const result = response.status === 204 ? null : await response.json();
+  if (!response.ok) {
+    throw new Error((result && result.error) || "API request failed");
+  }
+  return result;
+}
+
 function App() {
 useState(0)
 const navigate = useNavigate();
@@ -25,6 +34,19 @@ const[potionReward, setPotionReward] = useState("")
 const[manaPotionReward, setManaPotionReward] = useState("")
 const[enemyAttack, setEnemyAttack] = useState("")
 const[enemyType, setEnemyType] = useState("")
+const[savedGame,setSavedGame] = useState(null);
+const[savesLoading,setSavesLoading] = useState(true);
+const[saveError,setSaveError] = useState("");
+const[saveMessage,setSaveMessage] = useState("");
+
+useEffect(() => {
+  apiRequest("/api/save")
+    .then(setSavedGame)
+    .catch(error => {
+      setSaveError(`Could not load saves: ${error.message}`);
+    })
+    .finally(() => setSavesLoading(false));
+}, []);
 
 function enemy(){
 const enemyType = Math.round(Math.random()*2)
@@ -193,36 +215,101 @@ function gameOver(){
 }
 
 function startGame(){
-  if (name == ""){
-  setUserNameNotFound("You need to choose a username")
-  return;
+  if (name.trim() === ""){
+    setUserNameNotFound("You need to choose a username");
+    return;
   }
 
-  fetch("/api/players", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      name,
-      hp: playerHp,
-      mana: playerMana,
-      potions: potionAmount,
-      manaPotions: manaPotionAmount,
-    }),
-  })
-    .then(async response => {
-      const result = await response.json();
-      if (!response.ok) {
-        throw new Error(result.error || "Could not save player");
-      }
-      setUserNameNotFound("");
-      enemy();
-      navigate("/game");
-    })
-    .catch(error => {
-      setUserNameNotFound(
-        error instanceof Error ? `Could not save player: ${error.message}` : "Could not save player"
-      );
+  setName(name.trim());
+  setSaveError("");
+  setSaveMessage("");
+  setUserNameNotFound("");
+  enemy();
+  navigate("/game");
+}
+
+function getCurrentGameState(){
+  return {
+    name,
+    playerHp,
+    playerMana,
+    potionAmount,
+    manaPotionAmount,
+    enemyName,
+    enemyHp,
+    enemyType,
+    battleLog1,
+    battleLog2,
+    potionReward,
+    manaPotionReward,
+  };
+}
+
+async function saveGame(){
+  if (name.trim() === ""){
+    setSaveError("Choose a username before saving the game.");
+    return;
+  }
+
+  const isUpdating = savedGame !== null;
+
+  try {
+    const save = await apiRequest("/api/save", {
+      method: isUpdating ? "PUT" : "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ state: getCurrentGameState() }),
     });
+    setSavedGame(save);
+    setSaveError("");
+    setSaveMessage("Game saved.");
+  } catch (error) {
+    setSaveError(`Could not save game: ${error.message}`);
+    setSaveMessage("");
+  }
+}
+
+async function loadGame(){
+  try {
+    const save = await apiRequest("/api/save");
+    if (!save) {
+      setSaveError("There is no saved game to load.");
+      return;
+    }
+
+    const state = save.state;
+    setName(state.name);
+    setPlayerHp(state.playerHp);
+    setPlayerMana(state.playerMana);
+    setPotionAmount(state.potionAmount);
+    setManaPotionAmount(state.manaPotionAmount);
+    setEnemyName(state.enemyName);
+    setEnemyHp(state.enemyHp);
+    setEnemyType(state.enemyType);
+    setBattleLog1(state.battleLog1);
+    setBattleLog2(state.battleLog2);
+    setPotionReward(state.potionReward);
+    setManaPotionReward(state.manaPotionReward);
+    setSavedGame(save);
+    setSaveError("");
+    setSaveMessage("");
+    navigate("/game");
+  } catch (error) {
+    setSaveError(`Could not load game: ${error.message}`);
+  }
+}
+
+async function deleteSave(){
+  if (!window.confirm("Delete this saved game?")) {
+    return;
+  }
+
+  try {
+    await apiRequest("/api/save", { method: "DELETE" });
+    setSavedGame(null);
+    setSaveError("");
+  } catch (error) {
+    setSaveError(`Could not delete save: ${error.message}`);
+  }
 }
 
   return (
@@ -238,15 +325,30 @@ function startGame(){
         <h1>{userNameNotFound}</h1>
       </div>
       <div id="playerName">
-      <
-      input type="text"
-      value={name}
-      onChange={(e) => setName(e.target.value)}
+      <input
+        type="text"
+        value={name}
+        onChange={event => setName(event.target.value)}
       />
       </div>
       <div id="startButton">
-      <button onClick={startGame}>Start game</button>
+        <button onClick={startGame}>Start game</button>
       </div>
+      <section id="savedGames">
+        <h2>Saved game</h2>
+        {savesLoading && <p>Loading save...</p>}
+        {saveError && <p role="alert">{saveError}</p>}
+        {!savesLoading && savedGame && (
+          <>
+            <p>{savedGame.state.name} — saved {new Date(savedGame.updatedAt).toLocaleString()}</p>
+            <div className="saveActions">
+              <button className="saveButton" onClick={loadGame}>Load Game</button>
+              <button className="saveButton" onClick={deleteSave}>Delete Save</button>
+            </div>
+          </>
+        )}
+        {!savesLoading && !savedGame && <p>No saved game yet.</p>}
+      </section>
       <div id="gameExplanation">
         <h2>This i a turn-based rpg game where you fight goblins, skeleton or orcs</h2>
         <h2>Whenever you use a turn the enemy attacks you</h2>
@@ -255,10 +357,10 @@ function startGame(){
         <h2>You can use a turn to do a special attack,</h2>
         <h2>this is an extra powerful attack but you need mana to use it</h2>
         <h2>You can use a mana potion to regain mana</h2>
-        <h2>Using a mana potion does not take a turn</h2>
+        <h2>Using potions does not take a turn</h2>
         <h2>The attack numbers of the player and every enemy is based on random numbers</h2>
         <h2>Those numbers are within specific ranges</h2>
-      </div>h2
+      </div>
       </>
     }
 
@@ -283,6 +385,13 @@ function startGame(){
           <button id="attackBtn" onClick={attack}>Attack</button>
           <button id="potionBtn" onClick={usePotion}>Use health potion</button>
           <button id="manaPotionButton" onClick={useManaPotion}>Use mana potion</button>
+          </div>
+          <div id="saveGameControls">
+          <button className="saveButton" onClick={saveGame}>
+            {savedGame === null ? "Save Game" : "Update Save"}
+          </button>
+          {saveMessage && <p role="status">{saveMessage}</p>}
+          {saveError && <p role="alert">{saveError}</p>}
           </div>
           <div id="battleLog">
           <h2>{battleLog1}</h2>

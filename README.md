@@ -1,5 +1,13 @@
 # React + Vite
 
+## Database setup
+
+The save-game API uses PostgreSQL. Set `DATABASE_URL` to your PostgreSQL connection string in a local `.env.local` or `.env` file, or in your hosting provider's environment settings. The server creates the `game_save` table automatically.
+
+Neon CLI writes connection details to `.env.local`. For manual local setup, copy `.env.example` to `.env` and replace the example value with your database connection string. Run `npm start` and `npm run dev` in separate terminals. Do not commit either env file.
+
+For Render, set `DATABASE_URL` in the web service's Environment settings. The app can use Render's free web service with an external PostgreSQL provider, without a persistent disk.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:
