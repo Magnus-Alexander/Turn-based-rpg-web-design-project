@@ -392,8 +392,8 @@ async function deleteSave(){
           </button>
           <div id="saveMessage">
           {saveMessage && <p role="status">{saveMessage}</p>}
-          </div>
           {saveError && <p role="alert">{saveError}</p>}
+          </div>
           </div>
           <div id="battleLog">
           <h2>{battleLog1}</h2>
