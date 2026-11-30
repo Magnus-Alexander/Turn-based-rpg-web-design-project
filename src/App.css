@@ -201,6 +201,8 @@ color: aliceblue ;
   border-radius: 6px;
   background-color: #61E786;
   cursor: pointer;
+  color: #000401;
+  font-size: large;
 }
 
 #saveGameControls{
@@ -208,7 +210,6 @@ color: aliceblue ;
   align-items: center;
   gap: 12px;
   margin: 20px 50px;
-  color: aliceblue;
 }
 
 #gameExplanation{
