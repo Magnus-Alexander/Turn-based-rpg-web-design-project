@@ -218,6 +218,10 @@ margin-left: 400px;
 color: aliceblue ;
 }
 
+#saveMessage{
+  color: aliceblue ;
+}
+
 @media (max-width: 700px){
   .saveActions{
     flex-wrap: wrap;

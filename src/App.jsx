@@ -390,7 +390,9 @@ async function deleteSave(){
           <button className="saveButton" onClick={saveGame}>
             {savedGame === null ? "Save Game" : "Update Save"}
           </button>
+          <div id="saveMessage">
           {saveMessage && <p role="status">{saveMessage}</p>}
+          </div>
           {saveError && <p role="alert">{saveError}</p>}
           </div>
           <div id="battleLog">
