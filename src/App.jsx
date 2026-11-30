@@ -49,7 +49,7 @@ useEffect(() => {
 }, []);
 
 function enemy(){
-const enemyType = Math.round(Math.random()*2)
+const enemyType = Math.floor(Math.random()*3)
 setEnemyType(enemyType)
 if(enemyType == 0){
 setEnemyName("Goblin")
